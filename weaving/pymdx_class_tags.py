@@ -38,6 +38,6 @@ class ClassTags(markdown.Extension):
 
     @override
     def extendMarkdown(self, md: markdown.Markdown) -> None:
-        md.treeprocessors.register(
+        md.treeprocessors.register(  # pyright: ignore[reportUnknownMemberType]
             _ClassTagsProcessor(md, self.config["callback"][0]), "class-tags", 0
         )
